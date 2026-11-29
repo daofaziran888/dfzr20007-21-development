@@ -51,6 +51,15 @@
           <td>{{ row.status }}</td>
           <td class="row-actions">
             <button
+              v-if="meta.key === 'wetland' && row['湿地编号']"
+              class="link"
+              type="button"
+              :data-testid="`detail-${row.id}`"
+              @click="openWetlandDetail(Number(row.id))"
+            >
+              档案详情/分区导入
+            </button>
+            <button
               v-for="action in meta.actions"
               :key="action"
               class="link"
@@ -95,6 +104,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 
 import {
   createEntry,
@@ -105,6 +115,7 @@ import {
 } from '@/api/backend-service'
 import type { EntryRow } from '@/data/types'
 
+const router = useRouter()
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
 const rows = ref<EntryRow[]>([])
@@ -133,6 +144,10 @@ const statusSummary = computed(() =>
 function resetFilters() {
   filters.value = {}
   void reload()
+}
+
+function openWetlandDetail(wetlandId: number) {
+  void router.push(`/wetland/${wetlandId}/detail`)
 }
 
 async function exportRows() {

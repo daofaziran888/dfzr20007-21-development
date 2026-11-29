@@ -41,9 +41,11 @@ def _fresh_app():
     import app.services.wetland
     import app.services.justice_case
     import app.services.public_report
+    import app.wetland_domain
     import app.services
     import app.routers.resource
     import app.routers.business
+    import app.routers.wetland_mgmt
     import app.routers
     import app.main
     from fastapi.testclient import TestClient

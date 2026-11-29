@@ -6,6 +6,9 @@
         <RouterLink v-for="item in navItems" :key="item.path" :to="item.path" class="nav-item">
           {{ item.label }}
         </RouterLink>
+        <RouterLink to="/eco_restore/permits" class="nav-item nav-item-special">
+          开工核验台（分区联动）
+        </RouterLink>
       </nav>
     </aside>
     <main class="app-main">

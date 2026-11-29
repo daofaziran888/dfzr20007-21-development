@@ -12,13 +12,14 @@ class TestHealthEndpoint:
         assert response.status_code == 200
         data = response.json()
         assert data["ok"] is True
-        assert data["modules"] == 18
+        # 18 个业务模块 + 3 张湿地专项领域表。
+        assert data["modules"] == 21
 
     def test_overview_has_modules_and_cards(self, client):
         response = client.get("/api/overview")
         assert response.status_code == 200
         data = response.json()
-        assert len(data["modules"]) == 18
+        assert len(data["modules"]) == 21
         assert len(data["cards"]) == 4
 
 
